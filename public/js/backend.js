@@ -1,5 +1,5 @@
-/* Conexión de la página con el servidor. Imita la base del artifact (doc/collection/onSnapshot)
-   para que el resto del código casi no cambie. Sesión: un token por sala guardado en este navegador;
+/* Conexión de la página con el servidor. Expone una base de documentos chiquita (doc/collection/onSnapshot)
+   con suscripciones en vivo, así app.js no sabe nada de HTTP. Sesión: un token por sala guardado en este navegador;
    el "link personal" (…/s/CODIGO#k=TOKEN) sirve para entrar desde otro dispositivo. */
 const Backend = (() => {
   const m = location.pathname.match(/^\/s\/([A-Za-z0-9]{4,12})/);

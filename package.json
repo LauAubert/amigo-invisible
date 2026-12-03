@@ -2,6 +2,7 @@
   "name": "amigo-invisible",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Amigo invisible con árbol de Navidad: salas por código, sorteo cifrado, pistas, notas anónimas y juego de adivinar.",
   "type": "module",
   "engines": { "node": ">=22.13" },

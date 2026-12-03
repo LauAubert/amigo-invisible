@@ -1,5 +1,5 @@
 /* Persistencia en SQLite (node:sqlite, sin dependencias).
-   Una sala es un código; cada documento es JSON guardado por (sala, ruta), como la base del artifact. */
+   Una sala es un código; cada documento es JSON guardado por (sala, ruta). */
 import {DatabaseSync} from "node:sqlite";
 import {randomBytes, createHash} from "node:crypto";
 import {mkdirSync} from "node:fs";

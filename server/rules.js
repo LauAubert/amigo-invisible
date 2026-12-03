@@ -1,5 +1,5 @@
 /* Quién puede leer y escribir cada documento de una sala.
-   Son las mismas reglas que tenía la versión artifact:
+   Reglas:
    - data/users/<uid>/...: privado de cada persona (ni el organizador lo ve).
    - meta, draw, reveal: solo el organizador.
    - participants, bought, guesses: cada uno el suyo; el organizador puede tocar cualquiera.
