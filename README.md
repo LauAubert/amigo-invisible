@@ -1,5 +1,7 @@
 # Amigo invisible
 
+![Amigo invisible: el árbol de Navidad con la tarjeta "Te toca regalarle a Ana"](docs/img/banner.png)
+
 Un amigo invisible para grupos, con árbol de Navidad. Alguien arma el árbol y manda el link. Cada persona cuelga su adorno y deja pistas sobre sí misma. Cuando sale el sorteo, cada uno agita el árbol y el adorno que se cae le dice a quién le regala.
 
 El sorteo corre en el navegador de quien organiza y se guarda cifrado. Ni el servidor ni el organizador ven quién le regala a quién.
