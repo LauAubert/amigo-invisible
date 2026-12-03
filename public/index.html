@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amigo invisible</title>
+<meta name="description" content="Armá el amigo invisible de tu grupo: un árbol, un link para compartir y un sorteo que ni vos podés espiar.">
+<meta property="og:title" content="Amigo invisible">
+<meta property="og:description" content="Armá el amigo invisible de tu grupo: un árbol, un link para compartir y un sorteo que ni vos podés espiar.">
+<meta property="og:image" content="/og.png">
+<meta name="theme-color" content="#1f5c3a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/sala.css">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+<header class="hero home">
+  <div class="lights" aria-hidden="true">
+    <svg viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M0 6 Q62 26 125 8 T250 8 T375 8 T500 8 T625 8 T750 8 T875 8 T1000 8" fill="none" stroke-width="2.5" style="stroke:var(--edge)"/></svg>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+  <div class="wrap home-grid">
+    <div class="title-block">
+      <span class="tagline"><i></i>Navidad, sin planillas</span>
+      <h1 aria-label="Amigo invisible"><span class="line">Amigo</span><span class="line">invisible</span></h1>
+      <p class="lede">Armá un árbol, mandá el link y que cada uno cuelgue su adorno. El día del sorteo, el adorno que se cae te dice a quién le regalás. Nadie más lo sabe, ni siquiera quien lo organiza.</p>
+    </div>
+
+    <div class="home-cards">
+      <section class="home-card" aria-labelledby="createTitle">
+        <h2 id="createTitle">Armar un árbol</h2>
+        <p>Sin cuentas ni mails. Te damos un link para invitar y otro para volver como organizador.</p>
+        <div class="field"><label for="ownerName">Tu nombre (opcional)</label><input type="text" id="ownerName" maxlength="40" placeholder="Como te conocen en el grupo" autocomplete="nickname"></div>
+        <button class="btn lime big" id="createBtn" type="button">Armar el árbol</button>
+        <p class="status" id="createStatus" role="status"></p>
+      </section>
+
+      <section class="home-card alt" aria-labelledby="joinTitle">
+        <h2 id="joinTitle">Ya tengo un código</h2>
+        <form id="joinForm" class="row">
+          <label class="sr" for="joinCode">Código de la sala</label>
+          <input type="text" id="joinCode" maxlength="12" placeholder="Ej.: K7RM4Q" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn" type="submit">Entrar</button>
+        </form>
+        <p class="status" id="joinStatus" role="status"></p>
+        <div id="mine" hidden>
+          <h3>Tus árboles en este navegador</h3>
+          <ul class="mine-list" id="mineList"></ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main class="wrap how">
+  <h2>Cómo funciona</h2>
+  <ol class="how-steps">
+    <li><b>Armás el árbol</b><span>Ponés fechas y presupuesto, y compartís el link por donde quieras.</span></li>
+    <li><b>Cada uno cuelga su adorno</b><span>Elige forma y color, y deja pistas sobre sí mismo (no una lista de pedidos).</span></li>
+    <li><b>Sorteás</b><span>Uno solo, cifrado y definitivo: nadie queda sin regalo ni se regala a sí mismo.</span></li>
+    <li><b>Agitan el árbol</b><span>Cada uno descubre a quién le regala, le pregunta cosas sin firmar y le deja una nota con el duende.</span></li>
+    <li><b>Después del intercambio</b><span>Cada uno ve las pistas de quien le regaló y tiene que adivinar quién fue.</span></li>
+  </ol>
+</main>
+
+<script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amigo invisible</title>
+<meta name="description" content="Colgá tu adorno en el árbol, dejá pistas y descubrí a quién le regalás.">
+<meta property="og:title" content="Amigo invisible">
+<meta property="og:description" content="Colgá tu adorno en el árbol, dejá pistas y descubrí a quién le regalás.">
+<meta property="og:image" content="/og.png">
+<meta name="theme-color" content="#1f5c3a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/sala.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="dim" id="dim" aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<header class="hero">
+  <div class="lights" aria-hidden="true">
+    <svg viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M0 6 Q62 26 125 8 T250 8 T375 8 T500 8 T625 8 T750 8 T875 8 T1000 8" fill="none" stroke-width="2.5" style="stroke:var(--edge)"/></svg>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="title-block">
+        <span class="tagline"><i></i><span id="tagline">Navidad 2026</span></span>
+        <h1 id="title" aria-label="Amigo invisible"><span class="line">Amigo</span><span class="line">invisible</span></h1>
+        <p class="lede" id="lede">Cada persona que se anota cuelga un adorno en el árbol. Cuando salga el sorteo, lo agitás y el adorno que se cae te dice a quién le regalás.</p>
+      </div>
+      <div class="clock-block">
+        <span class="clock-label" id="clockLabel">La inscripción cierra en</span>
+        <div class="tiles" id="tiles">
+          <div class="tile"><b id="tD">0</b><span>días</span></div>
+          <div class="tile"><b id="tH">00</b><span>horas</span></div>
+          <div class="tile"><b id="tM">00</b><span>min</span></div>
+          <div class="tile"><b id="tS">00</b><span>seg</span></div>
+        </div>
+        <div class="clock-msg" id="clockMsg" hidden></div>
+        <div class="facts">
+          <div class="fact"><small>Presupuesto</small><b id="factBudget">$30.000 a $50.000</b></div>
+          <div class="fact" id="factSwapBox"><small>Intercambio</small><b id="factSwap">miércoles 23/12, 14:00</b></div>
+        </div>
+        <div class="hero-alerts" id="heroAlerts"></div>
+        <a class="btn lime big" href="#tu-lugar" id="ctaJoin" hidden>Colgar mi adorno</a>
+        <button class="btn lime big" type="button" id="ctaMain" hidden></button>
+        <a class="admin-link" href="#admin" id="adminLink" hidden>Ir al panel del organizador</a>
+      </div>
+    </div>
+
+    <div class="arena" id="arena">
+      <aside class="side" aria-labelledby="msTitle">
+        <h3 id="msTitle">Así se arma el árbol</h3>
+        <ol class="milestones" id="milestones"></ol>
+      </aside>
+
+      <div class="center">
+        <div class="stage" id="stage">
+          <svg id="tree" viewBox="0 0 600 780" role="img" aria-label="Árbol de Navidad con un adorno por cada persona anotada"></svg>
+          <div class="reveal" id="reveal" hidden>
+            <div class="rays" id="rays"></div>
+            <div class="card" id="card" role="status" aria-live="polite">
+              <span class="ribbon">Te toca regalarle a</span>
+              <span class="test" id="cardTest" hidden>Es una prueba</span>
+              <span class="av" id="cardAv"></span>
+              <span class="name" id="cardName"></span>
+              <span class="handle" id="cardHandle"></span>
+              <div class="row" style="justify-content:center">
+                <a class="btn lime" href="#regalas" id="toClues">Ver sus pistas</a>
+                <button class="btn" type="button" id="hideBtn">Esconder</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn skip" type="button" id="skipBtn" hidden>Saltar</button>
+          <button class="btn sound" type="button" id="soundBtn" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="waves" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="cross" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sonido</span></button>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" id="pbar"><i></i></div>
+          <p class="progress-text" id="ptext">El árbol está esperando el primer adorno</p>
+        </div>
+        <button class="btn lime huge" type="button" id="shakeBtn">Agitar el árbol</button>
+        <p class="tree-caption" id="treeCaption"></p>
+        <section class="clues" id="pistas" hidden aria-labelledby="cluesTitle">
+          <h3 id="cluesTitle">Sus pistas</h3>
+          <p class="clue-text" id="clueText"></p>
+          <p class="clue-meta" id="clueMeta"></p>
+        </section>
+      </div>
+
+      <aside class="side" aria-labelledby="feedTitle">
+        <h3 id="feedTitle">Recién colgados</h3>
+        <ul class="feed" id="feed"></ul>
+        <p class="feed-empty" id="feedEmpty">Nadie colgó su adorno todavía. Podés arrancar vos.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <ol class="steps" hidden>
+    <li class="step" id="step1"><span class="num">1</span><span class="txt"><b>Inscripción</b><span id="step1d">fecha a definir</span></span></li>
+    <li class="step" id="step2"><span class="num">2</span><span class="txt"><b>Sorteo</b><span id="step2d">lo hace el organizador al cerrar</span></span></li>
+    <li class="step" id="step3"><span class="num">3</span><span class="txt"><b>Intercambio</b><span id="step3d">fecha a definir</span></span></li>
+  </ol>
+  <p class="notice" id="notice" hidden></p>
+  <div class="setup" id="setup" hidden><b>Falta configurar el amigo invisible</b><span id="setupText"></span><a class="btn lime" href="#admin" id="setupGo">Ir a la configuración</a></div>
+
+  <div class="duo" id="duo">
+    <section class="mine" id="tu-lugar" aria-labelledby="mineTitle">
+      <h2 id="mineTitle">Tu lugar</h2>
+      <div class="mine-body" id="mineBody"><p class="lead">Cargando tu inscripción…</p></div>
+    </section>
+    <aside class="tag" aria-labelledby="rulesTitle">
+      <details class="rules-d" id="rulesD" open>
+      <summary><h2 id="rulesTitle">Reglas</h2><span class="rules-hint">Tocá para verlas</span></summary>
+      <dl class="rules">
+        <div><dt>Presupuesto</dt><dd><span class="money" id="ruleBudget">$30.000 a $50.000</span></dd></div>
+        <div><dt>Quiénes juegan</dt><dd>Solo los que se anotan acá antes del <span id="ruleDeadline">miércoles 9/12 a las 18:00</span>.</dd></div>
+        <div><dt>Sorteo</dt><dd>Uno solo y definitivo. Cada uno regala a una persona y recibe de una persona; nadie se toca a sí mismo y nadie queda sin regalo. Una vez hecho no se rehace ni entra o sale nadie.</dd></div>
+        <div><dt>Secreto</dt><dd>Cada uno ve únicamente a quién le regala. La página no le muestra el sorteo completo a nadie, tampoco al organizador. No lo cuentes. Después del intercambio cada uno ve las pistas de quien le regaló y tiene hasta tres intentos para adivinar quién fue.</dd></div>
+        <div><dt>Pistas</dt><dd>Opcionales y orientativas: gustos, hobbies, qué tomás, qué escuchás. No es una lista de pedidos. Las ve solo quien te toque.</dd></div>
+        <div><dt>Intercambio</dt><dd><span id="ruleSwap">A definir</span>, <span id="rulePlace">en la oficina</span>.</dd></div>
+        <div><dt>Si no vas</dt><dd>Dejá el regalo antes en el lugar del intercambio, con un sobre que diga para quién es.</dd></div>
+      </dl>
+      </details>
+    </aside>
+  </div>
+
+  <section class="board-sec" id="tabla" hidden aria-labelledby="boardTitle">
+    <h2 id="boardTitle">Tabla de adivinos</h2>
+    <div class="board-body" id="boardBody"></div>
+  </section>
+
+  <section class="people-sec" aria-labelledby="peopleTitle">
+    <div class="people-head">
+      <h2 id="peopleTitle">Ya colgaron su adorno</h2>
+      <div class="tally"><b id="count">0</b><span id="countOf"></span></div>
+    </div>
+    <ul class="garland" id="people"></ul>
+    <p class="empty" id="peopleEmpty">Todavía no se anotó nadie. El árbol está esperando el primer adorno.</p>
+  </section>
+
+  <section class="admin" id="admin" hidden aria-labelledby="adminTitle">
+    <div><h2 id="adminTitle">Organizador</h2><p class="hint">Esto lo ves solo vos, que armaste el árbol.</p></div>
+    <div class="links">
+      <div class="field"><label for="shareLink">Link para invitar</label>
+        <div class="row"><input type="text" id="shareLink" readonly><button class="btn lime" id="copyShare" type="button">Copiar</button><span class="status" id="shareStatus"></span></div>
+        <span class="hint">Mandalo por donde quieras: cada uno entra, pone su nombre y cuelga su adorno.</span></div>
+      <div class="field"><label for="ownerLink">Tu link de organizador</label>
+        <div class="row"><input type="text" id="ownerLink" readonly><button class="btn" id="copyOwner" type="button">Copiar</button><span class="status" id="ownerStatus"></span></div>
+        <span class="hint">Guardalo y no lo compartas: con este link volvés a entrar como organizador desde cualquier dispositivo.</span></div>
+    </div>
+    <div class="cfg">
+      <h3>Configuración</h3>
+      <div class="grid2">
+        <div class="field"><label for="cfgTeam">Nombre del grupo</label><input type="text" id="cfgTeam" maxlength="40" placeholder="Los primos, la oficina…"><span class="hint">Aparece arriba y en los mensajes para compartir.</span></div>
+        <div class="field"><label for="cfgPlace">Lugar del intercambio</label><input type="text" id="cfgPlace" maxlength="60" placeholder="la oficina"><span class="hint">Se lee como "en la oficina".</span></div>
+        <div class="field"><label for="cfgDeadline">Cierre de inscripción</label><input type="datetime-local" id="cfgDeadline"><span class="hint">Hora de Buenos Aires</span></div>
+        <div class="field"><label for="cfgSwap">Intercambio</label><input type="datetime-local" id="cfgSwap"><span class="hint">Hora de Buenos Aires</span></div>
+        <div class="field"><label for="cfgMin">Presupuesto mínimo</label><input type="number" id="cfgMin" min="0" step="500" placeholder="30000"></div>
+        <div class="field"><label for="cfgMax">Presupuesto máximo</label><input type="number" id="cfgMax" min="0" step="500" placeholder="50000"></div>
+        <div class="field"><label for="cfgGoal">Cuántos esperan</label><input type="number" id="cfgGoal" min="3" max="80" placeholder="15"><span class="hint">Con eso se reparten los adornos del árbol.</span></div>
+      </div>
+      <div class="row"><button class="btn lime" id="saveCfg" type="button">Guardar configuración</button><span class="status" id="cfgStatus"></span></div>
+    </div>
+    <div class="block"><h3>Sorteo</h3><div id="drawZone"></div></div>
+    <div class="block">
+      <h3>Probar antes de compartir</h3>
+      <p class="hint">"Probar la animación" y "Ver el árbol lleno" pasan solo en tu pantalla. Las personas de prueba sí se guardan: sirven para hacer un sorteo real de punta a punta y abrir tu adorno. Después se borran con un botón.</p>
+      <div class="row">
+        <button class="btn" id="previewBtn" type="button">Probar la animación</button>
+        <button class="btn" id="fillBtn" type="button">Ver el árbol lleno</button>
+        <button class="btn" id="demoAdd" type="button">Sumar 3 personas de prueba</button>
+        <button class="btn" id="demoClear" type="button">Borrar la prueba</button>
+      </div>
+      <span class="status" id="demoStatus"></span>
+    </div>
+    <div class="block">
+      <h3>Mensajes para compartir</h3>
+      <select id="msgKind" aria-label="Qué mensaje copiar">
+        <option value="open">Abrió la inscripción</option>
+        <option value="remind">Recordatorio antes del cierre</option>
+        <option value="drawn">Ya está el sorteo</option>
+        <option value="reveal">Adivinen quién les regaló</option>
+      </select>
+      <textarea class="copybox" id="msgText" readonly aria-label="Mensaje para copiar"></textarea>
+      <div class="row"><button class="btn fir" id="copyMsg" type="button">Copiar mensaje</button><span class="status" id="copyStatus"></span></div>
+    </div>
+  </section>
+
+  <footer>Nadie, ni el organizador, puede ver el sorteo completo: cada uno abre solo su adorno. <a href="/">Armar otro árbol</a></footer>
+</main>
+
+<script src="/js/backend.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
